@@ -1,0 +1,20 @@
+name: bmw-devops-v2
+
+services:
+  web:
+    image: bmw-monitoring-v2:v1
+    build: .
+    ports:
+      - "5001:5001"
+
+  monitor:
+    image: bmw-monitoring-v2:v1
+    command: python /app/automation.py
+    working_dir: /data
+    volumes:
+      - logs:/data
+
+volumes:
+  logs:
+    external: true
+    name: bmw-logs-v2
